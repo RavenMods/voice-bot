@@ -1,6 +1,6 @@
 {
   "name": "voice-bot",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "description": "Voice Bot - fast, offline local neural text-to-speech desktop app for Discord and gaming",
   "main": "main.js",
   "scripts": {
@@ -37,7 +37,8 @@
   "license": "MIT",
   "dependencies": {
     "electron-store": "^10.1.0",
-    "kokoro-js": "^1.2.1"
+    "kokoro-js": "^1.2.1",
+    "uiohook-napi": "^1.5.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.34.0",
@@ -58,6 +59,7 @@
       "buildResources": "assets"
     },
     "asar": false,
+    "npmRebuild": false,
     "extraResources": [
       {
         "from": "resources/kokoro-model",
