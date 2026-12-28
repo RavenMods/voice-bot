@@ -1,6 +1,6 @@
 {
   "name": "voice-bot",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "description": "Voice Bot - fast, offline local neural text-to-speech desktop app for Discord and gaming",
   "main": "main.js",
   "scripts": {
