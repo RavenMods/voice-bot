@@ -887,10 +887,6 @@ audio { display: none; }
   </div>
 
   <div class="top-right">
-    <button id="pinTopBtn" class="icon-btn" type="button" title="Keep window always on top" aria-label="Keep window always on top">
-      <svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-    </button>
-
     <nav id="viewSeg" class="seg" role="tablist" aria-label="Views">
       <span class="seg-indicator" aria-hidden="true"></span>
       <button id="tabSpeak" type="button" role="tab" aria-selected="true">
@@ -1041,12 +1037,6 @@ audio { display: none; }
 
       <section class="panel">
         <h2>Window &amp; Data</h2>
-        <label class="toggle-row" for="alwaysOnTopChk">
-          <span class="t-text">Always on top<span class="t-sub">Keep Voice Bot above Discord or games</span></span>
-          <input type="checkbox" id="alwaysOnTopChk">
-          <span class="sw" aria-hidden="true"></span>
-        </label>
-
         <label class="toggle-row" id="closeToTrayCard" for="closeToTrayChk">
           <span class="t-text">Hide to tray on close<span class="t-sub">Hotkeys stay active in the background</span></span>
           <input type="checkbox" id="closeToTrayChk">
@@ -1083,7 +1073,6 @@ const audioPlayer = document.getElementById('audioPlayer');
 const speakBtn = document.getElementById('speakBtn');
 const stopBtn = document.getElementById('stopBtn');
 const skipBtn = document.getElementById('skipBtn');
-const pinTopBtn = document.getElementById('pinTopBtn');
 const tabSpeak = document.getElementById('tabSpeak');
 const tabSettings = document.getElementById('tabSettings');
 const viewSpeak = document.getElementById('viewSpeak');
@@ -1110,7 +1099,6 @@ const quickFavBtn = document.getElementById('quickFavBtn');
 const quickTestVoiceBtn = document.getElementById('quickTestVoiceBtn');
 const volumeRange = document.getElementById('volumeRange');
 const volumeVal = document.getElementById('volumeVal');
-const alwaysOnTopChk = document.getElementById('alwaysOnTopChk');
 const closeToTrayChk = document.getElementById('closeToTrayChk');
 const startMinimizedChk = document.getElementById('startMinimizedChk');
 const toastEl = document.getElementById('toast');
@@ -1136,7 +1124,6 @@ let settings = {
   favorites: [],
   history: [],
   soundboard: [],
-  alwaysOnTop: false,
   stopHotkey: DEFAULT_STOP_HOTKEY,
   skipHotkey: DEFAULT_SKIP_HOTKEY,
   closeToTray: false,
@@ -1247,27 +1234,6 @@ document.querySelectorAll('[data-accent-opt]').forEach(btn => {
     applyAccent(mode);
     window.api.saveSettings({ accent: mode });
   });
-});
-
-// ---- Always on Top --------------------------------------------------------
-function setAlwaysOnTopUI(on) {
-  settings.alwaysOnTop = !!on;
-  pinTopBtn.classList.toggle('active', settings.alwaysOnTop);
-  pinTopBtn.title = settings.alwaysOnTop ? 'Pinned on top (click to unpin)' : 'Keep window always on top';
-  alwaysOnTopChk.checked = settings.alwaysOnTop;
-}
-
-pinTopBtn.addEventListener('click', () => {
-  const next = !settings.alwaysOnTop;
-  setAlwaysOnTopUI(next);
-  window.api.saveSettings({ alwaysOnTop: next });
-  toast(next ? 'Pinned on top' : 'Unpinned');
-});
-
-alwaysOnTopChk.addEventListener('change', () => {
-  const next = alwaysOnTopChk.checked;
-  setAlwaysOnTopUI(next);
-  window.api.saveSettings({ alwaysOnTop: next });
 });
 
 // ---- Status ---------------------------------------------------------------
@@ -2360,7 +2326,6 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   applyTheme(settings.theme || 'auto', true);
   applyAccent(settings.accent || 'violet');
-  setAlwaysOnTopUI(!!settings.alwaysOnTop);
   requestAnimationFrame(() => syncSegIndicator(viewSeg, tabSpeak, true));
 
   volumeRange.value = String(settings.volume);
