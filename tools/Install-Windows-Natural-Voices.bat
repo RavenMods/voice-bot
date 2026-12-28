@@ -11,7 +11,7 @@ echo plus NaturalVoiceSAPIAdapter so Voice Bot can use them offline.
 echo.
 pause
 set "PS1=%TEMP%\vb-install-voices.ps1"
-more +18 "%~f0" > "%PS1%"
+more +19 "%~f0" > "%PS1%"
 powershell -NoProfile -ExecutionPolicy Bypass -File "%PS1%"
 del /f /q "%PS1%" 2>nul
 echo.
