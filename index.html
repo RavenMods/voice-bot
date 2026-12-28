@@ -220,8 +220,9 @@ button { cursor: pointer; user-select: none; border: 0; background: transparent;
 
 .top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-/* Segmented Nav */
+/* Segmented Nav with Material Expressive Sliding Pill */
 .seg {
+  position: relative;
   display: inline-flex;
   padding: 3px;
   gap: 2px;
@@ -229,7 +230,22 @@ button { cursor: pointer; user-select: none; border: 0; background: transparent;
   background: var(--control);
   border: 1px solid var(--border);
 }
+.seg-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  border-radius: 7px;
+  background: var(--panel);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 320ms cubic-bezier(0.34, 1.35, 0.64, 1),
+              width 320ms cubic-bezier(0.34, 1.35, 0.64, 1);
+}
 .seg button {
+  position: relative;
+  z-index: 1;
   height: 28px;
   padding: 0 12px;
   border-radius: 7px;
@@ -240,14 +256,13 @@ button { cursor: pointer; user-select: none; border: 0; background: transparent;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: background 140ms, color 140ms;
+  transition: color 180ms ease, transform 120ms ease;
 }
 .seg button:hover { color: var(--ink); }
+.seg button:active { transform: scale(0.96); }
 .seg button[aria-selected="true"],
 .seg button[aria-pressed="true"] {
-  background: var(--panel);
   color: var(--ink);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
 }
 .seg svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
@@ -313,6 +328,11 @@ main {
   flex-direction: column;
 }
 
+@keyframes viewSwap {
+  from { opacity: 0; transform: translateY(8px) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 .view {
   width: 100%;
   max-width: 1120px;
@@ -322,6 +342,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  animation: viewSwap 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 
 #viewSpeak { height: 100%; overflow: hidden; }
@@ -488,8 +509,7 @@ input.key-capture { cursor: pointer; text-align: center; font-family: var(--mono
   background: var(--panel-subtle);
   border: 1px solid var(--border);
 }
-.sb-quick-add input:first-child { flex: 1 1 120px; max-width: 170px; }
-.sb-quick-add input:nth-child(2) { flex: 2 1 200px; }
+.sb-quick-add input { flex: 1 1 200px; }
 
 .soundboard-grid {
   display: flex;
@@ -519,10 +539,9 @@ input.key-capture { cursor: pointer; text-align: center; font-family: var(--mono
 .sb-chip.dragging { opacity: 0.4; }
 .sb-chip.drag-over { border-color: var(--accent); }
 
-.sb-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.sb-top { display: flex; align-items: center; gap: 6px; }
-.sb-label { font-weight: 600; font-size: 13px; line-height: 1.25; }
-.sb-text { font-size: 11.5px; color: var(--muted); max-width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sb-top { display: flex; align-items: center; gap: 7px; }
+.sb-label { font-weight: 560; font-size: 13px; line-height: 1.25; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .hk-badge {
   font-family: var(--mono);
@@ -701,10 +720,11 @@ input.key-capture { cursor: pointer; text-align: center; font-family: var(--mono
 .inline-ctrl { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .inline-ctrl > input, .inline-ctrl > .custom-select { flex: 1 1 0; min-width: 0; }
 
-.theme-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border-radius: 10px; background: var(--control); border: 1px solid var(--border); }
-.theme-seg button { height: 32px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: var(--muted); transition: background 120ms, color 120ms; }
+.theme-seg { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border-radius: 10px; background: var(--control); border: 1px solid var(--border); }
+.theme-seg button { position: relative; z-index: 1; height: 32px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: var(--muted); transition: color 180ms ease, transform 120ms ease; }
 .theme-seg button:hover { color: var(--ink); }
-.theme-seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14); }
+.theme-seg button:active { transform: scale(0.96); }
+.theme-seg button[aria-pressed="true"] { color: var(--ink); }
 
 .accent-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .accent-btn {
@@ -871,7 +891,8 @@ audio { display: none; }
       <svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
     </button>
 
-    <nav class="seg" role="tablist" aria-label="Views">
+    <nav id="viewSeg" class="seg" role="tablist" aria-label="Views">
+      <span class="seg-indicator" aria-hidden="true"></span>
       <button id="tabSpeak" type="button" role="tab" aria-selected="true">
         <svg viewBox="0 0 24 24"><path d="M12 4v16M7 8v8M17 8v8"/></svg>
         Speak
@@ -946,8 +967,7 @@ audio { display: none; }
           </div>
 
           <div id="quickAddRow" class="sb-quick-add" hidden>
-            <input type="text" id="quickSoundLabel" placeholder="Label (e.g. Bubble)">
-            <input type="text" id="quickSoundText" placeholder="Text to say (e.g. Bubble is ready)">
+            <input type="text" id="quickSoundText" placeholder="Phrase to say (e.g. Bubble is ready)">
             <button id="quickAddSaveBtn" class="btn sm primary" type="button">Save</button>
           </div>
 
@@ -988,7 +1008,8 @@ audio { display: none; }
         <h2>Appearance</h2>
         <div class="field">
           <label>Theme</label>
-          <div class="theme-seg" role="group" aria-label="Theme">
+          <div id="themeSeg" class="theme-seg" role="group" aria-label="Theme">
+            <span class="seg-indicator" aria-hidden="true"></span>
             <button type="button" data-theme-opt="auto" aria-pressed="true">System</button>
             <button type="button" data-theme-opt="light" aria-pressed="false">Light</button>
             <button type="button" data-theme-opt="dark" aria-pressed="false">Dark</button>
@@ -1015,30 +1036,6 @@ audio { display: none; }
         <div class="btn-row">
           <button id="refreshVoicesBtn" class="btn sm" type="button">Refresh voices</button>
           <button id="openAdapterLinkBtn" class="btn sm" type="button">Get NaturalVoiceSAPIAdapter</button>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>Hotkeys</h2>
-        <div class="field-row">
-          <div class="field">
-            <label for="stopKeyInput">Stop speaking</label>
-            <div class="inline-ctrl">
-              <input type="text" id="stopKeyInput" class="key-capture" readonly title="Click, then press a key (Esc cancels)">
-              <button id="resetStopKeyBtn" class="icon-btn" type="button" title="Reset Stop hotkey" aria-label="Reset Stop hotkey">
-                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="skipKeyInput">Skip clip</label>
-            <div class="inline-ctrl">
-              <input type="text" id="skipKeyInput" class="key-capture" readonly title="Click, then press a key (Esc cancels)">
-              <button id="resetSkipKeyBtn" class="icon-btn" type="button" title="Reset Skip hotkey" aria-label="Reset Skip hotkey">
-                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-              </button>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1095,9 +1092,10 @@ const viewSettings = document.getElementById('viewSettings');
 const soundboardGrid = document.getElementById('soundboardGrid');
 const toggleQuickAddBtn = document.getElementById('toggleQuickAddBtn');
 const quickAddRow = document.getElementById('quickAddRow');
-const quickSoundLabel = document.getElementById('quickSoundLabel');
 const quickSoundText = document.getElementById('quickSoundText');
 const quickAddSaveBtn = document.getElementById('quickAddSaveBtn');
+const viewSeg = document.getElementById('viewSeg');
+const themeSeg = document.getElementById('themeSeg');
 
 const favPills = document.getElementById('favPills');
 const toggleBlendBtn = document.getElementById('toggleBlendBtn');
@@ -1112,8 +1110,6 @@ const quickFavBtn = document.getElementById('quickFavBtn');
 const quickTestVoiceBtn = document.getElementById('quickTestVoiceBtn');
 const volumeRange = document.getElementById('volumeRange');
 const volumeVal = document.getElementById('volumeVal');
-const stopKeyInput = document.getElementById('stopKeyInput');
-const skipKeyInput = document.getElementById('skipKeyInput');
 const alwaysOnTopChk = document.getElementById('alwaysOnTopChk');
 const closeToTrayChk = document.getElementById('closeToTrayChk');
 const startMinimizedChk = document.getElementById('startMinimizedChk');
@@ -1159,6 +1155,31 @@ function activeVoiceObj() {
   return allVoices.find(v => v.value === settings.lastModel) || allVoices[0] || null;
 }
 
+// ---- Material Expressive Sliding Indicator Helper -------------------------
+function syncSegIndicator(container, activeBtn, instant = false) {
+  if (!container || !activeBtn) {
+    return;
+  }
+  const ind = container.querySelector('.seg-indicator');
+  if (!ind || !activeBtn.offsetWidth) {
+    return;
+  }
+  if (instant) {
+    ind.style.transition = 'none';
+  }
+  ind.style.width = activeBtn.offsetWidth + 'px';
+  ind.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
+  if (instant) {
+    ind.getBoundingClientRect();
+    ind.style.transition = '';
+  }
+}
+
+window.addEventListener('resize', () => {
+  syncSegIndicator(viewSeg, viewSeg.querySelector('[aria-selected="true"]'), true);
+  syncSegIndicator(themeSeg, themeSeg.querySelector('[aria-pressed="true"]'), true);
+});
+
 // ---- View Switching -------------------------------------------------------
 function switchView(name) {
   const isSpeak = name === 'speak';
@@ -1166,7 +1187,12 @@ function switchView(name) {
   viewSettings.hidden = isSpeak;
   tabSpeak.setAttribute('aria-selected', String(isSpeak));
   tabSettings.setAttribute('aria-selected', String(!isSpeak));
-  if (isSpeak) {
+  syncSegIndicator(viewSeg, isSpeak ? tabSpeak : tabSettings);
+  if (!isSpeak) {
+    requestAnimationFrame(() => {
+      syncSegIndicator(themeSeg, themeSeg.querySelector('[aria-pressed="true"]'), true);
+    });
+  } else {
     textarea.focus();
   }
 }
@@ -1175,16 +1201,22 @@ tabSpeak.addEventListener('click', () => switchView('speak'));
 tabSettings.addEventListener('click', () => switchView('settings'));
 
 // ---- Theme & Accent -------------------------------------------------------
-function applyTheme(themeName) {
+function applyTheme(themeName, instant = false) {
   const mode = ['auto', 'light', 'dark', 'oled'].includes(themeName) ? themeName : 'auto';
   if (mode === 'auto') {
     document.documentElement.removeAttribute('data-theme');
   } else {
     document.documentElement.setAttribute('data-theme', mode);
   }
+  let activeBtn = null;
   document.querySelectorAll('[data-theme-opt]').forEach(btn => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.themeOpt === mode));
+    const match = btn.dataset.themeOpt === mode;
+    btn.setAttribute('aria-pressed', String(match));
+    if (match) {
+      activeBtn = btn;
+    }
   });
+  syncSegIndicator(themeSeg, activeBtn, instant);
   settings.theme = mode;
 }
 
@@ -1768,38 +1800,34 @@ async function persistSoundboard() {
 }
 
 function addSoundPreset() {
-  const label = quickSoundLabel.value.trim();
   const text = quickSoundText.value.trim();
-  if (!label || !text) {
-    toast('Enter both a label and text to say');
+  if (!text) {
+    toast('Enter a phrase to add');
     return;
   }
-  settings.soundboard.push({ label, text });
+  settings.soundboard.push({ label: text, text });
   persistSoundboard();
-  quickSoundLabel.value = '';
   quickSoundText.value = '';
   quickAddRow.hidden = true;
   renderSoundboard();
-  toast(`Added "${label}"`);
+  toast('Added to soundboard');
 }
 
 toggleQuickAddBtn.addEventListener('click', () => {
   quickAddRow.hidden = !quickAddRow.hidden;
   if (!quickAddRow.hidden) {
-    quickSoundLabel.focus();
+    quickSoundText.focus();
   }
 });
 
 quickAddSaveBtn.addEventListener('click', addSoundPreset);
 
-[quickSoundLabel, quickSoundText].forEach(el => {
-  el.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      addSoundPreset();
-    } else if (e.key === 'Escape') {
-      quickAddRow.hidden = true;
-    }
-  });
+quickSoundText.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    addSoundPreset();
+  } else if (e.key === 'Escape') {
+    quickAddRow.hidden = true;
+  }
 });
 
 function highlightActiveSoundboardChip() {
@@ -1864,24 +1892,18 @@ function renderSoundboard() {
 
     const labelSpan = document.createElement('span');
     labelSpan.className = 'sb-label';
-    labelSpan.textContent = item.label;
+    labelSpan.textContent = item.text;
+    labelSpan.title = item.text;
     top.appendChild(labelSpan);
 
-    const usesGameKey = !!item.gameHotkey;
-    if (usesGameKey || index < 9) {
+    if (item.gameHotkey) {
       const badge = document.createElement('span');
-      badge.className = 'hk-badge' + (usesGameKey ? ' custom' : '');
-      badge.textContent = usesGameKey ? prettyKey(item.gameHotkey) : `^⇧${index + 1}`;
+      badge.className = 'hk-badge custom';
+      badge.textContent = prettyKey(item.gameHotkey);
       top.appendChild(badge);
     }
 
-    const sub = document.createElement('span');
-    sub.className = 'sb-text';
-    sub.textContent = item.text;
-    sub.title = item.text;
-
     body.appendChild(top);
-    body.appendChild(sub);
     chip.appendChild(body);
 
     const actions = document.createElement('div');
@@ -1928,38 +1950,31 @@ function renderSoundboard() {
 
       if (isEditing) {
         body.innerHTML = '';
-        const inputLabel = document.createElement('input');
-        inputLabel.type = 'text';
-        inputLabel.value = item.label;
-        inputLabel.placeholder = 'Label';
-
         const inputText = document.createElement('input');
         inputText.type = 'text';
         inputText.value = item.text;
-        inputText.placeholder = 'Text to say';
+        inputText.placeholder = 'Phrase to say';
 
         let pendingKey = item.gameHotkey || '';
         const inputKey = document.createElement('input');
         inputKey.type = 'text';
         inputKey.readOnly = true;
         inputKey.className = 'key-capture';
-        inputKey.placeholder = 'Hotkey: click & press a key';
+        inputKey.placeholder = 'Shortcut: click & press key';
         inputKey.title = 'Click and press a key (Esc/Backspace clears)';
         inputKey.value = prettyKey(pendingKey);
 
-        body.appendChild(inputLabel);
         body.appendChild(inputText);
         body.appendChild(inputKey);
-        inputLabel.focus();
+        inputText.focus();
 
         inputKey.addEventListener('focus', () => window.api.saveSettings({ shortcutsPaused: true }));
         inputKey.addEventListener('blur', () => window.api.saveSettings({ shortcutsPaused: false }));
 
         saveEditFn = () => {
-          const l = inputLabel.value.trim();
           const t = inputText.value.trim();
-          if (l && t) {
-            const updated = { label: l, text: t };
+          if (t) {
+            const updated = { label: t, text: t };
             if (pendingKey) {
               updated.gameHotkey = pendingKey;
             }
@@ -1990,13 +2005,6 @@ function renderSoundboard() {
           }
         });
         inputText.addEventListener('keydown', (ev) => {
-          if (ev.key === 'Enter') {
-            saveEditFn();
-          } else if (ev.key === 'Escape') {
-            renderSoundboard();
-          }
-        });
-        inputLabel.addEventListener('keydown', (ev) => {
           if (ev.key === 'Enter') {
             saveEditFn();
           } else if (ev.key === 'Escape') {
@@ -2284,45 +2292,6 @@ textarea.addEventListener('keydown', (e) => {
   }
 });
 
-// ---- Playback Hotkeys -----------------------------------------------------
-function setupPlaybackKeyField(input, resetBtn, settingKey, defaultAccelerator, hintBtn, hintText) {
-  const refresh = () => {
-    input.value = prettyKey(settings[settingKey]);
-    hintBtn.title = `${hintText} (${prettyKey(settings[settingKey])})`;
-  };
-  refresh();
-
-  input.addEventListener('focus', () => window.api.saveSettings({ shortcutsPaused: true }));
-  input.addEventListener('blur', () => window.api.saveSettings({ shortcutsPaused: false }));
-  input.addEventListener('keydown', async (ev) => {
-    ev.preventDefault();
-    ev.stopPropagation();
-    if (ev.key === 'Escape') {
-      input.blur();
-      return;
-    }
-    const acc = keyEventToAccelerator(ev);
-    if (!acc) {
-      return;
-    }
-    settings[settingKey] = acc;
-    refresh();
-    const res = await window.api.saveSettings({ [settingKey]: acc });
-    if (!reportShortcutFailures(res)) {
-      toast('Hotkey saved');
-    }
-    input.blur();
-  });
-  resetBtn.addEventListener('click', async () => {
-    settings[settingKey] = defaultAccelerator;
-    refresh();
-    const res = await window.api.saveSettings({ [settingKey]: defaultAccelerator });
-    if (!reportShortcutFailures(res)) {
-      toast('Hotkey reset');
-    }
-  });
-}
-
 // ---- App Settings & Cache -------------------------------------------------
 closeToTrayChk.addEventListener('change', () => {
   settings.closeToTray = closeToTrayChk.checked;
@@ -2362,7 +2331,7 @@ document.getElementById('openAdapterLinkBtn').addEventListener('click', () => {
 // ---- IPC Listeners --------------------------------------------------------
 window.api.onEngineStatus((info) => updateEngineBadge(info));
 window.api.onWindowFocused(() => {
-  if (!viewSpeak.hidden && document.activeElement !== quickSoundLabel && document.activeElement !== quickSoundText) {
+  if (!viewSpeak.hidden && document.activeElement !== quickSoundText) {
     textarea.focus();
   }
 });
@@ -2389,9 +2358,10 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   settings = { ...settings, ...loadedSettings };
 
-  applyTheme(settings.theme || 'auto');
+  applyTheme(settings.theme || 'auto', true);
   applyAccent(settings.accent || 'violet');
   setAlwaysOnTopUI(!!settings.alwaysOnTop);
+  requestAnimationFrame(() => syncSegIndicator(viewSeg, tabSpeak, true));
 
   volumeRange.value = String(settings.volume);
   volumeVal.textContent = settings.volume + '%';
@@ -2399,23 +2369,6 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   const savedZoom = Number(settings.zoomScale) || 1;
   applyZoom(savedZoom > 4 ? savedZoom / 16 : savedZoom, false);
-
-  setupPlaybackKeyField(
-    stopKeyInput,
-    document.getElementById('resetStopKeyBtn'),
-    'stopHotkey',
-    DEFAULT_STOP_HOTKEY,
-    stopBtn,
-    'Stop speaking and clear queue'
-  );
-  setupPlaybackKeyField(
-    skipKeyInput,
-    document.getElementById('resetSkipKeyBtn'),
-    'skipHotkey',
-    DEFAULT_SKIP_HOTKEY,
-    skipBtn,
-    'Skip current clip'
-  );
 
   closeToTrayChk.checked = !!settings.closeToTray;
   startMinimizedChk.checked = !!settings.startMinimized;
