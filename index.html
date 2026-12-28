@@ -1,0 +1,2438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Bot</title>
+<style>
+/* ==========================================================================
+   Voice Bot — Clean Minimalist Theme System
+   Themes: System (auto), Light, Dark, OLED
+   Accents: Violet, Blue, Emerald, Rose, Monochrome
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --bg: #F6F6F8;
+  --panel: #FFFFFF;
+  --panel-subtle: #F0F0F3;
+  --control: #F3F3F6;
+  --control-hover: #E9E9EE;
+  --border: rgba(15, 15, 20, 0.09);
+  --border-strong: rgba(15, 15, 20, 0.16);
+  --ink: #111114;
+  --muted: #64646E;
+  --accent: #7C3AED;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(124, 58, 237, 0.10);
+  --accent-border: rgba(124, 58, 237, 0.32);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.10);
+  --ok: #10B981;
+  --shadow-menu: 0 10px 28px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --radius-panel: 14px;
+  --radius-control: 10px;
+  --font: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+  --mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111114;
+    --panel: #17171B;
+    --panel-subtle: #141418;
+    --control: #202026;
+    --control-hover: #292931;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --ink: #F4F4F6;
+    --muted: #8E8E99;
+    --accent: #8B5CF6;
+    --accent-fg: #FFFFFF;
+    --accent-soft: rgba(139, 92, 246, 0.14);
+    --accent-border: rgba(139, 92, 246, 0.38);
+    --danger: #F87171;
+    --danger-soft: rgba(248, 113, 113, 0.13);
+    --ok: #34D399;
+    --shadow-menu: 0 14px 36px rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111114;
+  --panel: #17171B;
+  --panel-subtle: #141418;
+  --control: #202026;
+  --control-hover: #292931;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --ink: #F4F4F6;
+  --muted: #8E8E99;
+  --accent: #8B5CF6;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(139, 92, 246, 0.14);
+  --accent-border: rgba(139, 92, 246, 0.38);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.13);
+  --ok: #34D399;
+  --shadow-menu: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="oled"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --panel: #08080A;
+  --panel-subtle: #050507;
+  --control: #121216;
+  --control-hover: #1B1B21;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --ink: #F5F5F7;
+  --muted: #868692;
+  --accent: #8B5CF6;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(139, 92, 246, 0.15);
+  --accent-border: rgba(139, 92, 246, 0.42);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --ok: #34D399;
+  --shadow-menu: 0 16px 40px rgba(0, 0, 0, 0.85);
+}
+
+/* Colour Accents */
+:root[data-accent="blue"] {
+  --accent: #2563EB; --accent-fg: #FFFFFF;
+  --accent-soft: rgba(37, 99, 235, 0.11); --accent-border: rgba(37, 99, 235, 0.34);
+}
+:root[data-accent="emerald"] {
+  --accent: #059669; --accent-fg: #FFFFFF;
+  --accent-soft: rgba(5, 150, 105, 0.11); --accent-border: rgba(5, 150, 105, 0.34);
+}
+:root[data-accent="rose"] {
+  --accent: #E11D48; --accent-fg: #FFFFFF;
+  --accent-soft: rgba(225, 29, 72, 0.11); --accent-border: rgba(225, 29, 72, 0.34);
+}
+:root[data-accent="mono"] {
+  --accent: #111114; --accent-fg: #FFFFFF;
+  --accent-soft: rgba(17, 17, 20, 0.08); --accent-border: rgba(17, 17, 20, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-accent="blue"] {
+    --accent: #3B82F6; --accent-soft: rgba(59, 130, 246, 0.15); --accent-border: rgba(59, 130, 246, 0.40);
+  }
+  :root:not([data-theme="light"])[data-accent="emerald"] {
+    --accent: #10B981; --accent-soft: rgba(16, 185, 129, 0.15); --accent-border: rgba(16, 185, 129, 0.40);
+  }
+  :root:not([data-theme="light"])[data-accent="rose"] {
+    --accent: #F43F5E; --accent-soft: rgba(244, 63, 94, 0.15); --accent-border: rgba(244, 63, 94, 0.40);
+  }
+  :root:not([data-theme="light"])[data-accent="mono"] {
+    --accent: #F4F4F6; --accent-fg: #0B0B0D;
+    --accent-soft: rgba(255, 255, 255, 0.11); --accent-border: rgba(255, 255, 255, 0.28);
+  }
+}
+
+:root[data-theme="dark"][data-accent="blue"],
+:root[data-theme="oled"][data-accent="blue"] {
+  --accent: #3B82F6; --accent-soft: rgba(59, 130, 246, 0.15); --accent-border: rgba(59, 130, 246, 0.40);
+}
+:root[data-theme="dark"][data-accent="emerald"],
+:root[data-theme="oled"][data-accent="emerald"] {
+  --accent: #10B981; --accent-soft: rgba(16, 185, 129, 0.15); --accent-border: rgba(16, 185, 129, 0.40);
+}
+:root[data-theme="dark"][data-accent="rose"],
+:root[data-theme="oled"][data-accent="rose"] {
+  --accent: #F43F5E; --accent-soft: rgba(244, 63, 94, 0.15); --accent-border: rgba(244, 63, 94, 0.40);
+}
+:root[data-theme="dark"][data-accent="mono"],
+:root[data-theme="oled"][data-accent="mono"] {
+  --accent: #F4F4F6; --accent-fg: #0B0B0D;
+  --accent-soft: rgba(255, 255, 255, 0.11); --accent-border: rgba(255, 255, 255, 0.28);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; user-select: none; border: 0; background: transparent; }
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-icon { width: 26px; height: 26px; border-radius: 7px; flex: none; }
+.brand-title { font-size: 15px; font-weight: 650; letter-spacing: -0.02em; white-space: nowrap; }
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--muted); }
+.status-chip.ready .status-dot { background: var(--ok); }
+.status-chip.busy .status-dot { background: var(--accent); }
+.status-chip.error { color: var(--danger); }
+.status-chip.error .status-dot { background: var(--danger); }
+
+.top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+/* Segmented Nav */
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 10px;
+  background: var(--control);
+  border: 1px solid var(--border);
+}
+.seg button {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 140ms, color 140ms;
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-selected="true"],
+.seg button[aria-pressed="true"] {
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+.seg svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Buttons */
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--control);
+  color: var(--muted);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  transition: background 120ms, color 120ms, border-color 120ms;
+}
+.icon-btn:hover { background: var(--control-hover); color: var(--ink); border-color: var(--border-strong); }
+.icon-btn:active { transform: scale(0.95); }
+.icon-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+.icon-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--control);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex: none;
+  transition: background 120ms, border-color 120ms, opacity 120ms, transform 100ms;
+}
+.btn:hover:not(:disabled) { background: var(--control-hover); border-color: var(--border-strong); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.35; cursor: default; }
+.btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.btn.sm { height: 30px; padding: 0 11px; font-size: 12.5px; }
+.btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+.btn.primary {
+  height: 36px;
+  padding: 0 18px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+.btn.primary:hover:not(:disabled) { filter: brightness(1.08); border-color: var(--accent); background: var(--accent); }
+.btn.danger { color: var(--danger); background: var(--danger-soft); border-color: transparent; }
+.btn.danger:hover:not(:disabled) { border-color: var(--danger); background: var(--danger-soft); }
+
+/* Main Viewport-Locked Layout */
+main {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.view {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#viewSpeak { height: 100%; overflow: hidden; }
+#viewSettings { height: 100%; overflow-y: auto; padding-right: 4px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 14px;
+  min-width: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* Workspace Grid (Composer top-left, Soundboard bottom-left, History full right rail) */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr);
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.composer-card {
+  order: 1;
+  flex: 1 1 0;
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sb-card {
+  order: 2;
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 46%;
+  overflow: hidden;
+}
+
+/* Voice Bar */
+.voice-bar { display: flex; flex-direction: column; gap: 7px; min-width: 0; width: 100%; }
+.voice-picker-row { display: flex; align-items: center; gap: 6px; min-width: 0; width: 100%; }
+.voice-picker-row > .custom-select { flex: 1 1 0; min-width: 0; width: auto; }
+
+.fav-pills { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; min-width: 0; }
+.fav-pill {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--control);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: background 120ms, color 120ms, border-color 120ms;
+}
+.fav-pill:hover { color: var(--ink); border-color: var(--border-strong); }
+.fav-pill[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.blend-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  background: var(--panel-subtle);
+  border: 1px solid var(--border);
+  min-width: 0;
+  width: 100%;
+}
+.blend-strip .tool-lbl { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.blend-strip .blend-select-wrap { flex: 1 1 150px; min-width: 0; max-width: 220px; }
+.blend-strip .blend-ratio-wrap { display: flex; align-items: center; gap: 8px; flex: 1 1 160px; min-width: 0; }
+
+/* Inputs & Textarea */
+input[type="text"], input[type="search"], textarea {
+  width: 100%;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--control);
+  color: var(--ink);
+  padding: 8px 12px;
+  font-size: 14px;
+  transition: border-color 120ms, background 120ms;
+}
+input[type="text"]::placeholder,
+input[type="search"]::placeholder,
+textarea::placeholder { color: var(--muted); opacity: 0.75; }
+input[type="text"]:focus,
+input[type="search"]:focus,
+textarea:focus {
+  border-color: var(--accent);
+  background: var(--panel);
+  outline: none;
+}
+input.key-capture { cursor: pointer; text-align: center; font-family: var(--mono); font-size: 13px; font-weight: 600; }
+
+.composer-textarea {
+  flex: 1 1 0;
+  min-height: 68px;
+  resize: none;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 12px 14px;
+}
+
+.composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.latency-chip { font-size: 12px; color: var(--muted); }
+.speak-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* Soundboard */
+.sb-quick-add {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-control);
+  background: var(--panel-subtle);
+  border: 1px solid var(--border);
+}
+.sb-quick-add input:first-child { flex: 1 1 120px; max-width: 170px; }
+.sb-quick-add input:nth-child(2) { flex: 2 1 200px; }
+
+.soundboard-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1px;
+}
+
+.sb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--control);
+  cursor: pointer;
+  max-width: 100%;
+  transition: background 120ms, border-color 120ms, transform 100ms;
+}
+.sb-chip:hover:not(.editing) { background: var(--control-hover); border-color: var(--border-strong); }
+.sb-chip:active:not(.editing) { transform: scale(0.97); }
+.sb-chip.speaking { background: var(--accent-soft); border-color: var(--accent-border); }
+.sb-chip.dragging { opacity: 0.4; }
+.sb-chip.drag-over { border-color: var(--accent); }
+
+.sb-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.sb-top { display: flex; align-items: center; gap: 6px; }
+.sb-label { font-weight: 600; font-size: 13px; line-height: 1.25; }
+.sb-text { font-size: 11.5px; color: var(--muted); max-width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.hk-badge {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.hk-badge.custom {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.sb-actions { display: flex; gap: 2px; align-items: center; }
+.sb-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--muted);
+  display: inline-grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 120ms, background 120ms, color 120ms;
+}
+.sb-chip:hover .sb-btn,
+.sb-chip:focus-within .sb-btn,
+.sb-chip.editing .sb-btn { opacity: 1; }
+.sb-btn:hover { background: var(--panel); color: var(--ink); }
+.sb-btn.save { display: none; color: var(--accent); }
+.sb-btn.delete { display: none; color: var(--danger); }
+.sb-chip.editing { cursor: default; flex-wrap: wrap; padding: 10px; border-color: var(--accent); background: var(--panel); }
+.sb-chip.editing .sb-btn.save,
+.sb-chip.editing .sb-btn.delete { display: inline-grid; }
+.sb-chip.editing .sb-body { gap: 6px; width: 220px; }
+
+/* History Rail */
+.history-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.history-search { height: 32px !important; padding: 4px 10px !important; font-size: 13px !important; }
+.history-list { display: flex; flex-direction: column; gap: 4px; overflow-y: auto; flex: 1 1 0; min-height: 0; padding-right: 2px; }
+
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 6px 6px 6px 10px;
+  transition: background 120ms;
+}
+.history-row:hover { background: var(--control); }
+.history-text { flex: 1; min-width: 0; text-align: left; font-size: 13px; line-height: 1.35; color: var(--ink); word-break: break-word; }
+
+.history-acts { display: flex; gap: 2px; flex: none; opacity: 0; transition: opacity 120ms; }
+.history-row:hover .history-acts,
+.history-row:focus-within .history-acts { opacity: 1; }
+.history-act {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--muted);
+  display: inline-grid;
+  place-items: center;
+  transition: background 120ms, color 120ms;
+}
+.history-act:hover { background: var(--control-hover); color: var(--ink); }
+.history-act.del:hover { background: var(--danger-soft); color: var(--danger); }
+
+.history-empty { padding: 24px 10px; text-align: center; color: var(--muted); font-size: 12.5px; }
+
+/* Custom Searchable Dropdown */
+.custom-select { position: relative; width: 100%; min-width: 0; }
+.select-trigger {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  background: var(--control);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 0 11px;
+  font-size: 13.5px;
+  font-weight: 560;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms;
+}
+.select-trigger:hover { background: var(--control-hover); border-color: var(--border-strong); }
+.custom-select.open .select-trigger { border-color: var(--accent); background: var(--panel); }
+.select-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-arrow { width: 14px; height: 14px; flex: none; color: var(--muted); transition: transform 160ms; }
+.custom-select.open .select-arrow { transform: rotate(180deg); }
+
+.select-options {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  min-width: 0;
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-menu);
+  z-index: 120;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: max-height 180ms ease, opacity 120ms ease;
+}
+.custom-select.open .select-options { max-height: 300px; opacity: 1; pointer-events: auto; overflow-y: auto; padding: 6px; }
+.select-search {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-bottom: 5px;
+  height: 32px !important;
+  padding: 4px 10px !important;
+  font-size: 13px !important;
+}
+.select-group-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 7px 8px 3px;
+}
+.select-option {
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background 100ms;
+}
+.select-option:hover { background: var(--control); }
+.select-option.selected { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.select-opt-tag { font-size: 11px; color: var(--muted); flex: none; }
+.select-option.selected .select-opt-tag { color: var(--accent); }
+.select-empty { padding: 10px; text-align: center; color: var(--muted); font-size: 12.5px; }
+
+/* Settings */
+.settings-wrap { max-width: 640px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px; }
+.settings-wrap h2 {
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.field:last-child { margin-bottom: 0; }
+.field label { font-size: 12.5px; font-weight: 560; color: var(--muted); }
+.inline-ctrl { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.inline-ctrl > input, .inline-ctrl > .custom-select { flex: 1 1 0; min-width: 0; }
+
+.theme-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border-radius: 10px; background: var(--control); border: 1px solid var(--border); }
+.theme-seg button { height: 32px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: var(--muted); transition: background 120ms, color 120ms; }
+.theme-seg button:hover { color: var(--ink); }
+.theme-seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14); }
+
+.accent-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.accent-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 11px 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--control);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: border-color 120ms, color 120ms, background 120ms;
+}
+.accent-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+.accent-btn[aria-pressed="true"] { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+.accent-btn i { width: 12px; height: 12px; border-radius: 50%; display: block; border: 1px solid rgba(128, 128, 128, 0.35); }
+
+.slider-row { display: flex; flex-direction: column; gap: 8px; }
+.slider-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.val-pill { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--control-hover);
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--panel);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--panel-subtle);
+  cursor: pointer;
+  margin-bottom: 6px;
+  transition: border-color 120ms;
+}
+.toggle-row:last-of-type { margin-bottom: 0; }
+.toggle-row:hover:not(.disabled) { border-color: var(--border-strong); }
+.toggle-row.disabled { opacity: 0.45; cursor: default; }
+.toggle-row input { position: absolute; opacity: 0; pointer-events: none; }
+.t-text { font-size: 13.5px; font-weight: 560; }
+.t-sub { display: block; font-size: 12px; color: var(--muted); font-weight: 420; margin-top: 1px; }
+
+.sw {
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--control-hover);
+  border: 1px solid var(--border-strong);
+  position: relative;
+  flex: none;
+  transition: background 160ms, border-color 160ms;
+}
+.sw::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--muted);
+  transform: translateY(-50%);
+  transition: transform 160ms, background 160ms;
+}
+.toggle-row input:checked + .sw { background: var(--accent); border-color: var(--accent); }
+.toggle-row input:checked + .sw::after { background: var(--accent-fg); transform: translate(16px, -50%); }
+
+.btn-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.hint-text { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+/* Toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 14px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-menu);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity 150ms, transform 180ms ease;
+  max-width: 90vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+audio { display: none; }
+
+@media (max-width: 820px) {
+  main { padding: 8px 10px 10px; }
+  .top-bar { padding: 8px 10px; }
+  .panel { padding: 10px 12px; }
+  .section-head { margin-bottom: 6px; }
+  .workspace-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(115px, 26%);
+    gap: 8px;
+  }
+  .main-col { gap: 8px; }
+  .composer-card { min-height: 135px; }
+  .sb-card { max-height: 46%; }
+  .field-row { grid-template-columns: 1fr; }
+  .status-chip { display: none; }
+}
+
+@media (max-height: 740px) {
+  .top-bar { padding: 7px 14px; }
+  .panel { padding: 10px 12px; }
+  .section-head { margin-bottom: 6px; }
+  .composer-card { gap: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-left">
+    <img class="brand-icon" src="assets/icon.svg" alt="Voice Bot">
+    <span class="brand-title">Voice Bot</span>
+    <div id="statusBadge" class="status-chip busy" role="status">
+      <span class="status-dot"></span>
+      <span id="statusText">Warming up…</span>
+    </div>
+  </div>
+
+  <div class="top-right">
+    <button id="pinTopBtn" class="icon-btn" type="button" title="Keep window always on top" aria-label="Keep window always on top">
+      <svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+    </button>
+
+    <nav class="seg" role="tablist" aria-label="Views">
+      <button id="tabSpeak" type="button" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24"><path d="M12 4v16M7 8v8M17 8v8"/></svg>
+        Speak
+      </button>
+      <button id="tabSettings" type="button" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+        Settings
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- SPEAK VIEW -->
+  <div id="viewSpeak" class="view">
+    <div class="workspace-grid">
+      <div class="main-col">
+        <section class="panel composer-card" aria-label="Voice composer">
+          <div class="voice-bar">
+            <div class="voice-picker-row">
+              <div id="quickVoiceSelect" class="custom-select"></div>
+              <button id="quickFavBtn" class="icon-btn" type="button" title="Star voice for quick access" aria-label="Star voice">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button id="quickTestVoiceBtn" class="icon-btn" type="button" title="Preview voice" aria-label="Preview voice">
+                <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </button>
+              <button id="toggleBlendBtn" class="btn sm" type="button" hidden title="Blend Kokoro voices">Blend</button>
+            </div>
+            <div id="favPills" class="fav-pills" hidden></div>
+          </div>
+
+          <div id="kokoroBlendStrip" class="blend-strip" hidden>
+            <span class="tool-lbl">Mix with</span>
+            <div class="blend-select-wrap">
+              <div id="quickBlendSelect" class="custom-select"></div>
+            </div>
+            <div id="quickBlendRatioWrap" class="blend-ratio-wrap" hidden>
+              <input type="range" id="quickBlendRange" min="5" max="95" value="50" step="5">
+              <span id="quickBlendVal" class="val-pill">50% / 50%</span>
+            </div>
+          </div>
+
+          <textarea id="textInput" class="composer-textarea" placeholder="Type to speak… (Enter to send · Shift+Enter for new line · ↑/↓ for history)"></textarea>
+
+          <div class="composer-footer">
+            <span id="latencyInfo" class="latency-chip">Offline · Ctrl+Scroll to zoom</span>
+            <div class="speak-actions">
+              <button id="skipBtn" class="btn sm" type="button" disabled title="Skip current clip">
+                <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                Skip
+              </button>
+              <button id="stopBtn" class="btn sm danger" type="button" disabled title="Stop and clear queue">
+                <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                Stop
+              </button>
+              <button id="speakBtn" class="btn primary" type="button">
+                <svg viewBox="0 0 24 24"><path d="M12 4v16M7 8v8M17 8v8"/></svg>
+                Speak
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel sb-card" aria-label="Soundboard">
+          <div class="section-head">
+            <span class="section-title">Soundboard</span>
+            <button id="toggleQuickAddBtn" class="btn sm" type="button">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Add
+            </button>
+          </div>
+
+          <div id="quickAddRow" class="sb-quick-add" hidden>
+            <input type="text" id="quickSoundLabel" placeholder="Label (e.g. Bubble)">
+            <input type="text" id="quickSoundText" placeholder="Text to say (e.g. Bubble is ready)">
+            <button id="quickAddSaveBtn" class="btn sm primary" type="button">Save</button>
+          </div>
+
+          <div id="soundboardGrid" class="soundboard-grid"></div>
+        </section>
+      </div>
+
+      <aside class="panel history-card" aria-label="Recent History">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="section-title">History</span>
+        </div>
+        <input type="search" id="historySearch" class="history-search" placeholder="Filter history…" autocomplete="off" hidden>
+        <div id="historyList" class="history-list"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- SETTINGS VIEW -->
+  <div id="viewSettings" class="view" hidden>
+    <div class="settings-wrap">
+
+      <section class="panel">
+        <h2>Audio</h2>
+        <div class="field">
+          <label>Output Device (e.g. VB-Cable for Discord)</label>
+          <div id="audioDeviceSelect" class="custom-select"></div>
+        </div>
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="volumeRange" style="font-size:12.5px;font-weight:560;color:var(--muted)">Volume</label>
+            <span id="volumeVal" class="val-pill">100%</span>
+          </div>
+          <input type="range" id="volumeRange" min="0" max="100" value="100" step="5">
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Appearance</h2>
+        <div class="field">
+          <label>Theme</label>
+          <div class="theme-seg" role="group" aria-label="Theme">
+            <button type="button" data-theme-opt="auto" aria-pressed="true">System</button>
+            <button type="button" data-theme-opt="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme-opt="dark" aria-pressed="false">Dark</button>
+            <button type="button" data-theme-opt="oled" aria-pressed="false">OLED</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Accent</label>
+          <div class="accent-row" role="group" aria-label="Accent color">
+            <button type="button" class="accent-btn" data-accent-opt="violet" aria-pressed="true"><i style="background:#8B5CF6"></i>Violet</button>
+            <button type="button" class="accent-btn" data-accent-opt="blue" aria-pressed="false"><i style="background:#3B82F6"></i>Blue</button>
+            <button type="button" class="accent-btn" data-accent-opt="emerald" aria-pressed="false"><i style="background:#10B981"></i>Emerald</button>
+            <button type="button" class="accent-btn" data-accent-opt="rose" aria-pressed="false"><i style="background:#F43F5E"></i>Rose</button>
+            <button type="button" class="accent-btn" data-accent-opt="mono" aria-pressed="false"><i style="background:#A1A1AA"></i>Mono</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Extra Voices (Windows 11)</h2>
+        <p id="sapiHintText" class="hint-text">
+          Bella and Nicole work offline out of the box. Install Windows 11 Narrator Natural Voices + NaturalVoiceSAPIAdapter to add offline Microsoft voices (Ryan, Guy, Sonia, Aria, etc.).
+        </p>
+        <div class="btn-row">
+          <button id="refreshVoicesBtn" class="btn sm" type="button">Refresh voices</button>
+          <button id="openAdapterLinkBtn" class="btn sm" type="button">Get NaturalVoiceSAPIAdapter</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Hotkeys</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="stopKeyInput">Stop speaking</label>
+            <div class="inline-ctrl">
+              <input type="text" id="stopKeyInput" class="key-capture" readonly title="Click, then press a key (Esc cancels)">
+              <button id="resetStopKeyBtn" class="icon-btn" type="button" title="Reset Stop hotkey" aria-label="Reset Stop hotkey">
+                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="skipKeyInput">Skip clip</label>
+            <div class="inline-ctrl">
+              <input type="text" id="skipKeyInput" class="key-capture" readonly title="Click, then press a key (Esc cancels)">
+              <button id="resetSkipKeyBtn" class="icon-btn" type="button" title="Reset Skip hotkey" aria-label="Reset Skip hotkey">
+                <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Window &amp; Data</h2>
+        <label class="toggle-row" for="alwaysOnTopChk">
+          <span class="t-text">Always on top<span class="t-sub">Keep Voice Bot above Discord or games</span></span>
+          <input type="checkbox" id="alwaysOnTopChk">
+          <span class="sw" aria-hidden="true"></span>
+        </label>
+
+        <label class="toggle-row" id="closeToTrayCard" for="closeToTrayChk">
+          <span class="t-text">Hide to tray on close<span class="t-sub">Hotkeys stay active in the background</span></span>
+          <input type="checkbox" id="closeToTrayChk">
+          <span class="sw" aria-hidden="true"></span>
+        </label>
+
+        <label class="toggle-row" id="startMinimizedCard" for="startMinimizedChk">
+          <span class="t-text">Start minimized in tray<span class="t-sub">Launch quietly in the system tray</span></span>
+          <input type="checkbox" id="startMinimizedChk">
+          <span class="sw" aria-hidden="true"></span>
+        </label>
+
+        <div class="btn-row">
+          <button id="clearCacheBtn" class="btn sm" type="button">Clear audio cache</button>
+          <button id="clearHistoryBtn" class="btn sm danger" type="button">Clear history</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<div id="toast" role="status"></div>
+<audio id="audioPlayer"></audio>
+
+<script>
+'use strict';
+
+const textarea = document.getElementById('textInput');
+const statusBadge = document.getElementById('statusBadge');
+const statusText = document.getElementById('statusText');
+const latencyInfo = document.getElementById('latencyInfo');
+const audioPlayer = document.getElementById('audioPlayer');
+const speakBtn = document.getElementById('speakBtn');
+const stopBtn = document.getElementById('stopBtn');
+const skipBtn = document.getElementById('skipBtn');
+const pinTopBtn = document.getElementById('pinTopBtn');
+const tabSpeak = document.getElementById('tabSpeak');
+const tabSettings = document.getElementById('tabSettings');
+const viewSpeak = document.getElementById('viewSpeak');
+const viewSettings = document.getElementById('viewSettings');
+
+const soundboardGrid = document.getElementById('soundboardGrid');
+const toggleQuickAddBtn = document.getElementById('toggleQuickAddBtn');
+const quickAddRow = document.getElementById('quickAddRow');
+const quickSoundLabel = document.getElementById('quickSoundLabel');
+const quickSoundText = document.getElementById('quickSoundText');
+const quickAddSaveBtn = document.getElementById('quickAddSaveBtn');
+
+const favPills = document.getElementById('favPills');
+const toggleBlendBtn = document.getElementById('toggleBlendBtn');
+const kokoroBlendStrip = document.getElementById('kokoroBlendStrip');
+const quickBlendRatioWrap = document.getElementById('quickBlendRatioWrap');
+const quickBlendRange = document.getElementById('quickBlendRange');
+const quickBlendVal = document.getElementById('quickBlendVal');
+
+const historyList = document.getElementById('historyList');
+const historySearch = document.getElementById('historySearch');
+const quickFavBtn = document.getElementById('quickFavBtn');
+const quickTestVoiceBtn = document.getElementById('quickTestVoiceBtn');
+const volumeRange = document.getElementById('volumeRange');
+const volumeVal = document.getElementById('volumeVal');
+const stopKeyInput = document.getElementById('stopKeyInput');
+const skipKeyInput = document.getElementById('skipKeyInput');
+const alwaysOnTopChk = document.getElementById('alwaysOnTopChk');
+const closeToTrayChk = document.getElementById('closeToTrayChk');
+const startMinimizedChk = document.getElementById('startMinimizedChk');
+const toastEl = document.getElementById('toast');
+
+const DEFAULT_STOP_HOTKEY = 'CommandOrControl+Shift+0';
+const DEFAULT_SKIP_HOTKEY = 'CommandOrControl+Shift+F9';
+
+let dragIndex = null;
+let historyIndex = -1;
+let allVoices = [];
+let blendDrawerOpen = false;
+let speakingText = '';
+let engineState = { engine: 'kokoro', state: 'loading', loadMs: null, error: null };
+let toastTimer = null;
+
+let settings = {
+  theme: 'auto',
+  accent: 'violet',
+  volume: 100,
+  lastModel: 'kokoro:af_bella',
+  blendVoice: '',
+  blendRatio: 0.5,
+  favorites: [],
+  history: [],
+  soundboard: [],
+  alwaysOnTop: false,
+  stopHotkey: DEFAULT_STOP_HOTKEY,
+  skipHotkey: DEFAULT_SKIP_HOTKEY,
+  closeToTray: false,
+  startMinimized: false,
+  lastOutputAudioDevice: 'default'
+};
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2200);
+}
+
+function activeVoiceObj() {
+  return allVoices.find(v => v.value === settings.lastModel) || allVoices[0] || null;
+}
+
+// ---- View Switching -------------------------------------------------------
+function switchView(name) {
+  const isSpeak = name === 'speak';
+  viewSpeak.hidden = !isSpeak;
+  viewSettings.hidden = isSpeak;
+  tabSpeak.setAttribute('aria-selected', String(isSpeak));
+  tabSettings.setAttribute('aria-selected', String(!isSpeak));
+  if (isSpeak) {
+    textarea.focus();
+  }
+}
+
+tabSpeak.addEventListener('click', () => switchView('speak'));
+tabSettings.addEventListener('click', () => switchView('settings'));
+
+// ---- Theme & Accent -------------------------------------------------------
+function applyTheme(themeName) {
+  const mode = ['auto', 'light', 'dark', 'oled'].includes(themeName) ? themeName : 'auto';
+  if (mode === 'auto') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', mode);
+  }
+  document.querySelectorAll('[data-theme-opt]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.themeOpt === mode));
+  });
+  settings.theme = mode;
+}
+
+document.querySelectorAll('[data-theme-opt]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const mode = btn.dataset.themeOpt;
+    applyTheme(mode);
+    window.api.saveSettings({ theme: mode });
+  });
+});
+
+function applyAccent(accentName) {
+  const mode = ['violet', 'blue', 'emerald', 'rose', 'mono'].includes(accentName) ? accentName : 'violet';
+  if (mode === 'violet') {
+    document.documentElement.removeAttribute('data-accent');
+  } else {
+    document.documentElement.setAttribute('data-accent', mode);
+  }
+  document.querySelectorAll('[data-accent-opt]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.accentOpt === mode));
+  });
+  settings.accent = mode;
+}
+
+document.querySelectorAll('[data-accent-opt]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const mode = btn.dataset.accentOpt;
+    applyAccent(mode);
+    window.api.saveSettings({ accent: mode });
+  });
+});
+
+// ---- Always on Top --------------------------------------------------------
+function setAlwaysOnTopUI(on) {
+  settings.alwaysOnTop = !!on;
+  pinTopBtn.classList.toggle('active', settings.alwaysOnTop);
+  pinTopBtn.title = settings.alwaysOnTop ? 'Pinned on top (click to unpin)' : 'Keep window always on top';
+  alwaysOnTopChk.checked = settings.alwaysOnTop;
+}
+
+pinTopBtn.addEventListener('click', () => {
+  const next = !settings.alwaysOnTop;
+  setAlwaysOnTopUI(next);
+  window.api.saveSettings({ alwaysOnTop: next });
+  toast(next ? 'Pinned on top' : 'Unpinned');
+});
+
+alwaysOnTopChk.addEventListener('change', () => {
+  const next = alwaysOnTopChk.checked;
+  setAlwaysOnTopUI(next);
+  window.api.saveSettings({ alwaysOnTop: next });
+});
+
+// ---- Status ---------------------------------------------------------------
+function setStatus(state, text, title = '') {
+  statusBadge.className = 'status-chip ' + state;
+  statusText.textContent = text;
+  statusBadge.title = title || text;
+}
+
+function engineLabel(eng) {
+  return eng === 'sapi' ? 'Microsoft Natural' : 'Kokoro';
+}
+
+function updateEngineBadge(info) {
+  engineState = info || engineState;
+  if (engineState.state === 'ready') {
+    if (!queueRunning) {
+      setReadyStatus();
+    }
+  } else if (engineState.state === 'error') {
+    setStatus('error', 'Engine error: ' + (engineState.error || 'Failed to load'), engineState.error || '');
+  } else if (!queueRunning) {
+    setStatus('busy', `Warming up ${engineLabel(engineState.engine)}…`);
+  }
+}
+
+function setReadyStatus() {
+  if (engineState.state === 'loading') {
+    setStatus('busy', `Warming up ${engineLabel(engineState.engine)}…`);
+    return;
+  }
+  if (engineState.state === 'error') {
+    setStatus('error', 'Voice engine error', engineState.error || '');
+    return;
+  }
+  setStatus('ready', 'Ready');
+}
+
+// ---- Grouped Searchable Dropdown ------------------------------------------
+class CustomDropdown {
+  constructor(containerId, options, onChange, config = {}) {
+    this.container = document.getElementById(containerId);
+    this.options = options;
+    this.onChange = onChange;
+    this.searchable = !!config.searchable;
+    this.searchPlaceholder = config.placeholder || 'Search…';
+    this.value = options[0]?.value ?? '';
+    this.render();
+  }
+
+  render() {
+    this.container.innerHTML = `
+      <div class="select-trigger" tabindex="0">
+        <span class="select-label">Select…</span>
+        <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="select-options">
+        ${this.searchable ? `<input type="text" class="select-search" placeholder="${this.searchPlaceholder}" autocomplete="off">` : ''}
+        <div class="select-list"></div>
+      </div>
+    `;
+
+    this.trigger = this.container.querySelector('.select-trigger');
+    this.labelSpan = this.container.querySelector('.select-label');
+    this.listContainer = this.container.querySelector('.select-list');
+    this.searchInput = this.container.querySelector('.select-search');
+
+    const toggle = (e) => {
+      e.stopPropagation();
+      document.querySelectorAll('.custom-select').forEach(el => {
+        if (el !== this.container) {
+          el.classList.remove('open');
+        }
+      });
+      const opening = !this.container.classList.contains('open');
+      this.container.classList.toggle('open');
+      if (opening && this.searchInput) {
+        this.searchInput.value = '';
+        this.filter('');
+        setTimeout(() => this.searchInput.focus(), 20);
+      }
+    };
+
+    this.trigger.addEventListener('click', toggle);
+    this.trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle(e);
+      }
+    });
+
+    if (this.searchInput) {
+      this.searchInput.addEventListener('click', (e) => e.stopPropagation());
+      this.searchInput.addEventListener('input', () => this.filter(this.searchInput.value));
+      this.searchInput.addEventListener('keydown', (e) => {
+        e.stopPropagation();
+        if (e.key === 'Enter') {
+          const first = this.listContainer.querySelector('.select-option:not([hidden])');
+          if (first) {
+            first.click();
+          }
+        } else if (e.key === 'Escape') {
+          this.container.classList.remove('open');
+        }
+      });
+    }
+
+    this.updateOptions(this.options, this.value);
+    document.addEventListener('click', () => this.container.classList.remove('open'));
+  }
+
+  updateOptions(newOptions, selectedVal) {
+    this.options = newOptions;
+    if (selectedVal !== undefined) {
+      this.value = selectedVal;
+    }
+
+    this.listContainer.innerHTML = '';
+    let matchedLabel = 'Select…';
+    let lastGroup = null;
+
+    this.options.forEach(opt => {
+      if (opt.group && opt.group !== lastGroup) {
+        lastGroup = opt.group;
+        const grp = document.createElement('div');
+        grp.className = 'select-group-label';
+        grp.dataset.group = opt.group;
+        grp.textContent = opt.group;
+        this.listContainer.appendChild(grp);
+      }
+
+      const optDiv = document.createElement('div');
+      optDiv.className = 'select-option' + (opt.value === this.value ? ' selected' : '');
+      optDiv.dataset.value = opt.value;
+      optDiv.dataset.group = opt.group || '';
+      optDiv.dataset.search = `${opt.label} ${opt.search || ''} ${opt.value}`.toLowerCase();
+
+      const lbl = document.createElement('span');
+      lbl.textContent = opt.label;
+      optDiv.appendChild(lbl);
+
+      if (opt.tag) {
+        const tag = document.createElement('span');
+        tag.className = 'select-opt-tag';
+        tag.textContent = opt.tag;
+        optDiv.appendChild(tag);
+      }
+
+      if (opt.value === this.value) {
+        matchedLabel = opt.label;
+      }
+
+      optDiv.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.value = opt.value;
+        this.labelSpan.textContent = opt.label;
+        this.container.classList.remove('open');
+        this.listContainer.querySelectorAll('.select-option').forEach(o => {
+          o.classList.toggle('selected', o.dataset.value === opt.value);
+        });
+        if (this.onChange) {
+          this.onChange(this.value);
+        }
+      });
+
+      this.listContainer.appendChild(optDiv);
+    });
+
+    if (this.searchable) {
+      this.emptyMsg = document.createElement('div');
+      this.emptyMsg.className = 'select-empty';
+      this.emptyMsg.hidden = true;
+      this.emptyMsg.textContent = 'No matching voices';
+      this.listContainer.appendChild(this.emptyMsg);
+      this.filter(this.searchInput ? this.searchInput.value : '');
+    }
+
+    this.labelSpan.textContent = matchedLabel;
+  }
+
+  filter(query) {
+    const terms = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
+    const visibleGroups = new Set();
+    let visible = 0;
+
+    this.listContainer.querySelectorAll('.select-option').forEach(el => {
+      const hay = el.dataset.search || '';
+      const hit = terms.every(t => (t === 'male' || t === 'female')
+        ? new RegExp('(^|[^a-z0-9])' + t).test(hay)
+        : hay.includes(t));
+      el.hidden = !hit;
+      if (hit) {
+        visible++;
+        if (el.dataset.group) {
+          visibleGroups.add(el.dataset.group);
+        }
+      }
+    });
+
+    this.listContainer.querySelectorAll('.select-group-label').forEach(g => {
+      g.hidden = !visibleGroups.has(g.dataset.group);
+    });
+
+    if (this.emptyMsg) {
+      this.emptyMsg.hidden = visible > 0;
+    }
+  }
+
+  setValue(val) {
+    this.value = val;
+    const found = this.options.find(o => o.value === val);
+    if (found) {
+      this.labelSpan.textContent = found.label;
+      this.listContainer.querySelectorAll('.select-option').forEach(o => {
+        o.classList.toggle('selected', o.dataset.value === val);
+      });
+    }
+  }
+}
+
+// ---- Voices, Favorites & Kokoro Blend -------------------------------------
+function renderFavoritePills() {
+  favPills.innerHTML = '';
+  const favVoices = allVoices.filter(v => settings.favorites.includes(v.value));
+  favPills.hidden = favVoices.length === 0;
+  favVoices.slice(0, 6).forEach(v => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fav-pill';
+    btn.setAttribute('aria-pressed', String(settings.lastModel === v.value));
+    btn.textContent = '★ ' + (v.shortName || v.name);
+    btn.title = `Switch to ${v.name}`;
+    btn.addEventListener('click', () => onVoiceSelected(v.value));
+    favPills.appendChild(btn);
+  });
+}
+
+function updateEngineControlsVisibility() {
+  const v = activeVoiceObj();
+  const isKokoro = !!(v && v.engine === 'kokoro');
+  toggleBlendBtn.hidden = !isKokoro;
+  kokoroBlendStrip.hidden = !(isKokoro && blendDrawerOpen);
+
+  if (isKokoro) {
+    refreshBlendDropdowns();
+  }
+  renderFavoritePills();
+  if (!queueRunning) {
+    setReadyStatus();
+  }
+}
+
+function onVoiceSelected(val) {
+  settings.lastModel = val;
+  quickVoiceDropdown.setValue(val);
+  quickFavBtn.classList.toggle('active', settings.favorites.includes(val));
+  window.api.saveSettings({ lastModel: val });
+  updateEngineControlsVisibility();
+}
+
+const quickVoiceDropdown = new CustomDropdown('quickVoiceSelect', [], onVoiceSelected, {
+  searchable: true,
+  placeholder: 'Search voices…'
+});
+
+function onBlendSelected(val) {
+  settings.blendVoice = val || '';
+  quickBlendDropdown.setValue(settings.blendVoice);
+  syncBlendRatioUI();
+  window.api.saveSettings({ blendVoice: settings.blendVoice });
+}
+
+const quickBlendDropdown = new CustomDropdown('quickBlendSelect', [], onBlendSelected);
+
+const audioDeviceDropdown = new CustomDropdown('audioDeviceSelect', [], (val) => {
+  settings.lastOutputAudioDevice = val;
+  applyAudioSink(val);
+  window.api.saveSettings({ lastOutputAudioDevice: val });
+  toast('Output device updated');
+});
+
+function syncBlendRatioUI() {
+  const active = !!settings.blendVoice;
+  const pctB = Math.round((settings.blendRatio || 0.5) * 100);
+  const pctA = 100 - pctB;
+  quickBlendRatioWrap.hidden = !active;
+  quickBlendRange.value = String(pctB);
+
+  const v = activeVoiceObj();
+  const b = allVoices.find(x => x.engine === 'kokoro' && x.voiceId === settings.blendVoice);
+  if (active && v && b) {
+    quickBlendVal.textContent = `${pctA}% ${v.shortName} · ${pctB}% ${b.shortName}`;
+    toggleBlendBtn.textContent = `+${b.shortName}`;
+    toggleBlendBtn.classList.add('active');
+  } else {
+    quickBlendVal.textContent = 'Off';
+    toggleBlendBtn.textContent = 'Blend';
+    toggleBlendBtn.classList.remove('active');
+  }
+}
+
+function refreshBlendDropdowns() {
+  const cur = activeVoiceObj();
+  const kokoros = allVoices.filter(v => v.engine === 'kokoro' && (!cur || v.voiceId !== cur.voiceId));
+  if (cur && settings.blendVoice === cur.voiceId) {
+    settings.blendVoice = '';
+  }
+  const opts = [
+    { value: '', label: 'Off (Single voice)' },
+    ...kokoros.map(v => ({ value: v.voiceId, label: `+ ${v.name}`, tag: v.gender }))
+  ];
+  quickBlendDropdown.updateOptions(opts, settings.blendVoice);
+  syncBlendRatioUI();
+}
+
+toggleBlendBtn.addEventListener('click', () => {
+  blendDrawerOpen = !blendDrawerOpen;
+  kokoroBlendStrip.hidden = !blendDrawerOpen;
+});
+
+quickBlendRange.addEventListener('input', (e) => {
+  const ratio = Number(e.target.value) / 100;
+  settings.blendRatio = ratio;
+  syncBlendRatioUI();
+  window.api.saveSettings({ blendRatio: ratio });
+});
+
+// ---- Audio Devices --------------------------------------------------------
+async function applyAudioSink(deviceId) {
+  if (typeof audioPlayer.setSinkId !== 'function') {
+    return;
+  }
+  const target = deviceId || 'default';
+  if (audioPlayer.sinkId === target) {
+    return;
+  }
+  try {
+    await audioPlayer.setSinkId(target);
+  } catch (err) {
+    console.warn('Saved audio device unavailable, falling back to default:', err);
+    try {
+      if (audioPlayer.sinkId !== 'default') {
+        await audioPlayer.setSinkId('default');
+      }
+    } catch {
+      // ignore
+    }
+  }
+}
+
+async function loadAudioDevices() {
+  try {
+    await navigator.mediaDevices.getUserMedia({ audio: true }).catch(() => {});
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const outputs = devices.filter(d => d.kind === 'audiooutput');
+    const deviceOpts = outputs.map(d => ({
+      value: d.deviceId,
+      label: d.label || `Audio Output (${d.deviceId.slice(0, 6)}…)`
+    }));
+    const valid = deviceOpts.some(o => o.value === settings.lastOutputAudioDevice)
+      ? settings.lastOutputAudioDevice
+      : (deviceOpts[0]?.value || 'default');
+    audioDeviceDropdown.updateOptions(deviceOpts, valid);
+    applyAudioSink(valid);
+  } catch (err) {
+    console.error('Failed to load audio devices:', err);
+  }
+}
+
+if (navigator.mediaDevices && typeof navigator.mediaDevices.addEventListener === 'function') {
+  navigator.mediaDevices.addEventListener('devicechange', loadAudioDevices);
+}
+
+function populateVoices(voices) {
+  allVoices = voices;
+  const opts = voices.map(v => {
+    const fav = settings.favorites.includes(v.value) ? '★ ' : '';
+    return {
+      value: v.value,
+      label: `${fav}${v.name}`,
+      tag: v.gender,
+      group: v.engine === 'sapi' ? 'Microsoft Natural (Offline)' : 'Kokoro Voices',
+      search: `${v.name} ${v.shortName || ''} ${v.engine} ${v.badge} ${v.gender} ${v.lang}`
+    };
+  });
+
+  let targetVal = settings.lastModel;
+  if (!opts.some(o => o.value === targetVal) && opts.length) {
+    targetVal = opts[0].value;
+    settings.lastModel = targetVal;
+  }
+
+  quickVoiceDropdown.updateOptions(opts, targetVal);
+  quickFavBtn.classList.toggle('active', settings.favorites.includes(targetVal));
+  const sapiCount = voices.filter(v => v.engine === 'sapi').length;
+  const sapiHint = document.getElementById('sapiHintText');
+  if (sapiHint) {
+    sapiHint.textContent = sapiCount > 0
+      ? `${sapiCount} offline Microsoft Natural voice${sapiCount === 1 ? '' : 's'} active. Add more in Windows Settings → Accessibility → Narrator, then click Refresh.`
+      : 'Bella and Nicole work offline out of the box. To add offline Microsoft voices (Ryan, Guy, Sonia, Aria, etc.), run Install-Windows-Natural-Voices.bat or install NaturalVoiceSAPIAdapter, then click Refresh.';
+  }
+  updateEngineControlsVisibility();
+}
+
+quickFavBtn.addEventListener('click', () => {
+  const currentVoice = settings.lastModel;
+  if (!currentVoice) {
+    return;
+  }
+  const idx = settings.favorites.indexOf(currentVoice);
+  if (idx > -1) {
+    settings.favorites.splice(idx, 1);
+    toast('Removed from favorites');
+  } else {
+    settings.favorites.push(currentVoice);
+    toast('Starred for quick access');
+  }
+  window.api.saveSettings({ favorites: settings.favorites });
+  populateVoices(allVoices);
+});
+
+quickTestVoiceBtn.addEventListener('click', () => {
+  triggerSpeak('Hi there, ready for Discord.', { saveHistory: false });
+});
+
+// ---- Volume ---------------------------------------------------------------
+volumeRange.addEventListener('input', (e) => {
+  const val = parseInt(e.target.value, 10);
+  volumeVal.textContent = val + '%';
+  audioPlayer.volume = val / 100;
+  settings.volume = val;
+  window.api.saveSettings({ volume: val });
+});
+
+// ---- UI Zoom: Ctrl + wheel, Ctrl +/- (incl. numpad), Ctrl+0 resets --------
+const ZOOM_MIN = 0.7;
+const ZOOM_MAX = 1.6;
+let uiZoom = 1;
+
+function applyZoom(z, save) {
+  uiZoom = Math.round(Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z)) * 100) / 100;
+  window.api.setZoom(uiZoom);
+  if (save) {
+    window.api.saveSettings({ zoomScale: uiZoom });
+    toast(`Zoom ${Math.round(uiZoom * 100)}%`);
+  }
+}
+
+window.addEventListener('wheel', (e) => {
+  if (!e.ctrlKey) {
+    return;
+  }
+  e.preventDefault();
+  applyZoom(uiZoom + (e.deltaY < 0 ? 0.1 : -0.1), true);
+}, { passive: false });
+
+window.addEventListener('keydown', (e) => {
+  if (!e.ctrlKey || e.altKey) {
+    return;
+  }
+  if (e.code === 'NumpadAdd' || e.key === '+' || e.key === '=') {
+    e.preventDefault();
+    applyZoom(uiZoom + 0.1, true);
+  } else if (e.code === 'NumpadSubtract' || e.key === '-') {
+    e.preventDefault();
+    applyZoom(uiZoom - 0.1, true);
+  } else if (!e.shiftKey && (e.code === 'Digit0' || e.code === 'Numpad0')) {
+    e.preventDefault();
+    applyZoom(1, true);
+  }
+});
+
+// ---- Key Conversion & Hotkeys ---------------------------------------------
+function keyEventToAccelerator(e) {
+  const code = e.code;
+  let key = null;
+  if (/^Key[A-Z]$/.test(code)) {
+    key = code.slice(3);
+  } else if (/^Digit\d$/.test(code)) {
+    key = code.slice(5);
+  } else if (/^Numpad\d$/.test(code)) {
+    key = 'num' + code.slice(6);
+  } else if (/^F\d{1,2}$/.test(code)) {
+    key = code;
+  } else {
+    const map = {
+      Space: 'Space', Tab: 'Tab', ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left',
+      ArrowRight: 'Right', Insert: 'Insert', Home: 'Home', End: 'End', PageUp: 'PageUp',
+      PageDown: 'PageDown', Minus: '-', Equal: '=', Comma: ',', Period: '.', Slash: '/',
+      Semicolon: ';', Quote: "'", Backquote: '`', BracketLeft: '[', BracketRight: ']',
+      Backslash: '\\', NumpadAdd: 'numadd', NumpadSubtract: 'numsub',
+      NumpadMultiply: 'nummult', NumpadDivide: 'numdiv', NumpadDecimal: 'numdec'
+    };
+    key = map[code] || null;
+  }
+  if (!key) {
+    return null;
+  }
+  const mods = [];
+  if (e.ctrlKey) {
+    mods.push('CommandOrControl');
+  }
+  if (e.altKey) {
+    mods.push('Alt');
+  }
+  if (e.shiftKey) {
+    mods.push('Shift');
+  }
+  return [...mods, key].join('+');
+}
+
+function prettyKey(accelerator) {
+  return (accelerator || '')
+    .replace('CommandOrControl', 'Ctrl')
+    .replace(/num(\d)/, 'Num$1');
+}
+
+function reportShortcutFailures(res) {
+  if (res && Array.isArray(res.failed) && res.failed.length) {
+    setStatus('error', 'Key conflict: ' + res.failed[0], res.failed.join('\n'));
+    return true;
+  }
+  return false;
+}
+
+// ---- Soundboard -----------------------------------------------------------
+async function persistSoundboard() {
+  const res = await window.api.saveSettings({ soundboard: settings.soundboard });
+  reportShortcutFailures(res);
+}
+
+function addSoundPreset() {
+  const label = quickSoundLabel.value.trim();
+  const text = quickSoundText.value.trim();
+  if (!label || !text) {
+    toast('Enter both a label and text to say');
+    return;
+  }
+  settings.soundboard.push({ label, text });
+  persistSoundboard();
+  quickSoundLabel.value = '';
+  quickSoundText.value = '';
+  quickAddRow.hidden = true;
+  renderSoundboard();
+  toast(`Added "${label}"`);
+}
+
+toggleQuickAddBtn.addEventListener('click', () => {
+  quickAddRow.hidden = !quickAddRow.hidden;
+  if (!quickAddRow.hidden) {
+    quickSoundLabel.focus();
+  }
+});
+
+quickAddSaveBtn.addEventListener('click', addSoundPreset);
+
+[quickSoundLabel, quickSoundText].forEach(el => {
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      addSoundPreset();
+    } else if (e.key === 'Escape') {
+      quickAddRow.hidden = true;
+    }
+  });
+});
+
+function highlightActiveSoundboardChip() {
+  soundboardGrid.querySelectorAll('.sb-chip').forEach(chip => {
+    chip.classList.toggle('speaking', !!speakingText && chip.dataset.text === speakingText);
+  });
+}
+
+function renderSoundboard() {
+  soundboardGrid.innerHTML = '';
+  if (!Array.isArray(settings.soundboard)) {
+    settings.soundboard = [];
+  }
+
+  settings.soundboard.forEach((item, index) => {
+    const chip = document.createElement('div');
+    chip.className = 'sb-chip';
+    chip.dataset.text = item.text;
+    chip.draggable = true;
+
+    chip.addEventListener('dragstart', (e) => {
+      if (chip.classList.contains('editing')) {
+        e.preventDefault();
+        return;
+      }
+      dragIndex = index;
+      chip.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', String(index));
+    });
+    chip.addEventListener('dragend', () => {
+      dragIndex = null;
+      chip.classList.remove('dragging');
+      document.querySelectorAll('.sb-chip.drag-over').forEach(el => el.classList.remove('drag-over'));
+    });
+    chip.addEventListener('dragover', (e) => {
+      if (dragIndex === null || dragIndex === index) {
+        return;
+      }
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      chip.classList.add('drag-over');
+    });
+    chip.addEventListener('dragleave', () => chip.classList.remove('drag-over'));
+    chip.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (dragIndex === null || dragIndex === index) {
+        return;
+      }
+      const [moved] = settings.soundboard.splice(dragIndex, 1);
+      settings.soundboard.splice(index, 0, moved);
+      dragIndex = null;
+      persistSoundboard();
+      renderSoundboard();
+    });
+
+    const body = document.createElement('div');
+    body.className = 'sb-body';
+
+    const top = document.createElement('div');
+    top.className = 'sb-top';
+
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'sb-label';
+    labelSpan.textContent = item.label;
+    top.appendChild(labelSpan);
+
+    const usesGameKey = !!item.gameHotkey;
+    if (usesGameKey || index < 9) {
+      const badge = document.createElement('span');
+      badge.className = 'hk-badge' + (usesGameKey ? ' custom' : '');
+      badge.textContent = usesGameKey ? prettyKey(item.gameHotkey) : `^⇧${index + 1}`;
+      top.appendChild(badge);
+    }
+
+    const sub = document.createElement('span');
+    sub.className = 'sb-text';
+    sub.textContent = item.text;
+    sub.title = item.text;
+
+    body.appendChild(top);
+    body.appendChild(sub);
+    chip.appendChild(body);
+
+    const actions = document.createElement('div');
+    actions.className = 'sb-actions';
+
+    let saveEditFn = null;
+
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'sb-btn save';
+    saveBtn.title = 'Save changes';
+    saveBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    saveBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (saveEditFn) {
+        saveEditFn();
+      }
+    });
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'sb-btn';
+    editBtn.title = 'Edit preset';
+    editBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'sb-btn delete';
+    delBtn.title = 'Delete preset';
+    delBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+    delBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      settings.soundboard.splice(index, 1);
+      persistSoundboard();
+      renderSoundboard();
+      toast('Preset removed');
+    });
+
+    editBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isEditing = chip.classList.toggle('editing');
+      chip.draggable = !isEditing;
+
+      if (isEditing) {
+        body.innerHTML = '';
+        const inputLabel = document.createElement('input');
+        inputLabel.type = 'text';
+        inputLabel.value = item.label;
+        inputLabel.placeholder = 'Label';
+
+        const inputText = document.createElement('input');
+        inputText.type = 'text';
+        inputText.value = item.text;
+        inputText.placeholder = 'Text to say';
+
+        let pendingKey = item.gameHotkey || '';
+        const inputKey = document.createElement('input');
+        inputKey.type = 'text';
+        inputKey.readOnly = true;
+        inputKey.className = 'key-capture';
+        inputKey.placeholder = 'Hotkey: click & press a key';
+        inputKey.title = 'Click and press a key (Esc/Backspace clears)';
+        inputKey.value = prettyKey(pendingKey);
+
+        body.appendChild(inputLabel);
+        body.appendChild(inputText);
+        body.appendChild(inputKey);
+        inputLabel.focus();
+
+        inputKey.addEventListener('focus', () => window.api.saveSettings({ shortcutsPaused: true }));
+        inputKey.addEventListener('blur', () => window.api.saveSettings({ shortcutsPaused: false }));
+
+        saveEditFn = () => {
+          const l = inputLabel.value.trim();
+          const t = inputText.value.trim();
+          if (l && t) {
+            const updated = { label: l, text: t };
+            if (pendingKey) {
+              updated.gameHotkey = pendingKey;
+            }
+            settings.soundboard[index] = updated;
+            persistSoundboard();
+          } else {
+            window.api.saveSettings({ shortcutsPaused: false });
+          }
+          renderSoundboard();
+        };
+
+        inputKey.addEventListener('keydown', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          if (ev.key === 'Escape' || ev.key === 'Backspace' || ev.key === 'Delete') {
+            pendingKey = '';
+            inputKey.value = '';
+            return;
+          }
+          if (ev.key === 'Enter') {
+            saveEditFn();
+            return;
+          }
+          const acc = keyEventToAccelerator(ev);
+          if (acc) {
+            pendingKey = acc;
+            inputKey.value = prettyKey(acc);
+          }
+        });
+        inputText.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') {
+            saveEditFn();
+          } else if (ev.key === 'Escape') {
+            renderSoundboard();
+          }
+        });
+        inputLabel.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') {
+            saveEditFn();
+          } else if (ev.key === 'Escape') {
+            renderSoundboard();
+          }
+        });
+      } else {
+        renderSoundboard();
+      }
+    });
+
+    actions.appendChild(saveBtn);
+    actions.appendChild(editBtn);
+    actions.appendChild(delBtn);
+    chip.appendChild(actions);
+
+    chip.addEventListener('click', () => {
+      if (!chip.classList.contains('editing')) {
+        triggerSpeak(item.text);
+      }
+    });
+
+    soundboardGrid.appendChild(chip);
+  });
+
+  highlightActiveSoundboardChip();
+}
+
+// ---- History --------------------------------------------------------------
+function renderHistory() {
+  historyList.innerHTML = '';
+  if (!Array.isArray(settings.history)) {
+    settings.history = [];
+  }
+  historySearch.hidden = settings.history.length <= 5;
+
+  const q = historySearch.value.trim().toLowerCase();
+  const visible = q
+    ? settings.history.filter(t => t.toLowerCase().includes(q))
+    : settings.history;
+
+  if (!visible.length) {
+    const empty = document.createElement('div');
+    empty.className = 'history-empty';
+    empty.textContent = settings.history.length
+      ? 'No matching messages.'
+      : 'Spoken messages appear here. Click any line to replay.';
+    historyList.appendChild(empty);
+    return;
+  }
+
+  visible.forEach(itemText => {
+    const row = document.createElement('div');
+    row.className = 'history-row';
+
+    const textBtn = document.createElement('button');
+    textBtn.type = 'button';
+    textBtn.className = 'history-text';
+    textBtn.textContent = itemText;
+    textBtn.title = 'Click to speak again';
+    textBtn.addEventListener('click', () => triggerSpeak(itemText));
+
+    const acts = document.createElement('div');
+    acts.className = 'history-acts';
+
+    const loadBtn = document.createElement('button');
+    loadBtn.type = 'button';
+    loadBtn.className = 'history-act';
+    loadBtn.title = 'Load into text box';
+    loadBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+    loadBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      textarea.value = itemText;
+      textarea.focus();
+      textarea.selectionStart = textarea.selectionEnd = itemText.length;
+    });
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'history-act del';
+    delBtn.title = 'Remove from history';
+    delBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+    delBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      settings.history = settings.history.filter(h => h !== itemText);
+      window.api.saveSettings({ history: settings.history });
+      renderHistory();
+    });
+
+    acts.appendChild(loadBtn);
+    acts.appendChild(delBtn);
+    row.appendChild(textBtn);
+    row.appendChild(acts);
+    historyList.appendChild(row);
+  });
+}
+
+historySearch.addEventListener('input', renderHistory);
+
+// ---- Speech Queue ---------------------------------------------------------
+const speakQueue = [];
+let currentJob = null;
+let queueRunning = false;
+let playbackResolve = null;
+let runHadError = false;
+
+function setBusyStatus(label) {
+  const queued = speakQueue.length ? ` (+${speakQueue.length})` : '';
+  setStatus('busy', label + queued);
+}
+
+function updateQueueButtons() {
+  stopBtn.disabled = !queueRunning;
+  skipBtn.disabled = !queueRunning;
+}
+
+function reportSpeakError(err) {
+  console.error('Speech synthesis error:', err);
+  const msg = String((err && err.message) || err).replace(/^Error invoking remote method '[^']*':\s*(Error:\s*)?/, '');
+  setStatus('error', 'Error: ' + msg.slice(0, 72), msg);
+  runHadError = true;
+}
+
+function playToEnd() {
+  return new Promise((resolve, reject) => {
+    let finished = false;
+    const finish = (fn, arg) => {
+      if (finished) {
+        return;
+      }
+      finished = true;
+      audioPlayer.removeEventListener('ended', onEnded);
+      audioPlayer.removeEventListener('error', onError);
+      playbackResolve = null;
+      fn(arg);
+    };
+    const onEnded = () => finish(resolve);
+    const onError = () => finish(reject, new Error('Could not play the audio clip'));
+    audioPlayer.addEventListener('ended', onEnded);
+    audioPlayer.addEventListener('error', onError);
+    playbackResolve = () => finish(resolve);
+    audioPlayer.play().catch(err => finish(reject, err));
+  });
+}
+
+async function speakJob(job) {
+  setBusyStatus('Generating…');
+
+  let res;
+  try {
+    res = await window.api.synthesize(job.text, {
+      voice: settings.lastModel,
+      blendVoice: settings.blendVoice,
+      blendRatio: settings.blendRatio,
+      saveHistory: job.saveHistory !== false
+    });
+  } catch (err) {
+    if (!job.cancelled) {
+      reportSpeakError(err);
+    }
+    return;
+  }
+  if (job.cancelled) {
+    return;
+  }
+
+  const hz = res.sampleRate ? ` · ${(res.sampleRate / 1000).toFixed(1)} kHz` : '';
+  const eng = engineLabel(res.engine);
+  latencyInfo.textContent = res.cached
+    ? `Instant · Cached (${eng})`
+    : `${res.ms} ms · ${eng}${hz}`;
+
+  if (job.saveHistory !== false) {
+    settings.history = [job.text, ...settings.history.filter(h => h !== job.text)].slice(0, 50);
+    renderHistory();
+  }
+
+  try {
+    await applyAudioSink(settings.lastOutputAudioDevice);
+    if (job.cancelled) {
+      return;
+    }
+    audioPlayer.src = res.url;
+    audioPlayer.defaultPlaybackRate = 1.0;
+    audioPlayer.playbackRate = 1.0;
+    audioPlayer.volume = settings.volume / 100;
+    speakingText = job.text;
+    highlightActiveSoundboardChip();
+    setBusyStatus('Speaking…');
+    await playToEnd();
+  } catch (err) {
+    if (!job.cancelled) {
+      reportSpeakError(err);
+    }
+  } finally {
+    speakingText = '';
+    highlightActiveSoundboardChip();
+  }
+}
+
+async function runQueue() {
+  if (queueRunning) {
+    return;
+  }
+  queueRunning = true;
+  runHadError = false;
+  updateQueueButtons();
+  try {
+    while (speakQueue.length) {
+      currentJob = speakQueue.shift();
+      await speakJob(currentJob);
+    }
+  } finally {
+    currentJob = null;
+    queueRunning = false;
+    speakingText = '';
+    highlightActiveSoundboardChip();
+    updateQueueButtons();
+    if (!runHadError) {
+      setReadyStatus();
+    }
+  }
+}
+
+function skipCurrent() {
+  if (currentJob) {
+    currentJob.cancelled = true;
+    audioPlayer.pause();
+    if (playbackResolve) {
+      playbackResolve();
+    }
+  }
+  window.api.cancelSpeak();
+}
+
+function stopAll() {
+  speakQueue.length = 0;
+  skipCurrent();
+}
+
+function triggerSpeak(overrideText, opts = {}) {
+  const text = (overrideText !== undefined ? overrideText : textarea.value).trim();
+  if (!text) {
+    return;
+  }
+  speakQueue.push({ text, cancelled: false, saveHistory: opts.saveHistory !== false });
+  if (queueRunning) {
+    setBusyStatus(statusText.textContent.startsWith('Speaking') ? 'Speaking…' : 'Generating…');
+  }
+  runQueue();
+}
+
+stopBtn.addEventListener('click', stopAll);
+skipBtn.addEventListener('click', skipCurrent);
+
+speakBtn.addEventListener('click', () => {
+  triggerSpeak();
+  textarea.value = '';
+  historyIndex = -1;
+  textarea.focus();
+});
+
+textarea.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    triggerSpeak();
+    textarea.value = '';
+    historyIndex = -1;
+  } else if (e.key === 'ArrowUp' && textarea.selectionStart === 0) {
+    if (settings.history.length > 0 && historyIndex < settings.history.length - 1) {
+      historyIndex++;
+      textarea.value = settings.history[historyIndex];
+      e.preventDefault();
+    }
+  } else if (e.key === 'ArrowDown' && textarea.selectionEnd === textarea.value.length) {
+    if (historyIndex > 0) {
+      historyIndex--;
+      textarea.value = settings.history[historyIndex];
+      e.preventDefault();
+    } else if (historyIndex === 0) {
+      historyIndex = -1;
+      textarea.value = '';
+      e.preventDefault();
+    }
+  }
+});
+
+// ---- Playback Hotkeys -----------------------------------------------------
+function setupPlaybackKeyField(input, resetBtn, settingKey, defaultAccelerator, hintBtn, hintText) {
+  const refresh = () => {
+    input.value = prettyKey(settings[settingKey]);
+    hintBtn.title = `${hintText} (${prettyKey(settings[settingKey])})`;
+  };
+  refresh();
+
+  input.addEventListener('focus', () => window.api.saveSettings({ shortcutsPaused: true }));
+  input.addEventListener('blur', () => window.api.saveSettings({ shortcutsPaused: false }));
+  input.addEventListener('keydown', async (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (ev.key === 'Escape') {
+      input.blur();
+      return;
+    }
+    const acc = keyEventToAccelerator(ev);
+    if (!acc) {
+      return;
+    }
+    settings[settingKey] = acc;
+    refresh();
+    const res = await window.api.saveSettings({ [settingKey]: acc });
+    if (!reportShortcutFailures(res)) {
+      toast('Hotkey saved');
+    }
+    input.blur();
+  });
+  resetBtn.addEventListener('click', async () => {
+    settings[settingKey] = defaultAccelerator;
+    refresh();
+    const res = await window.api.saveSettings({ [settingKey]: defaultAccelerator });
+    if (!reportShortcutFailures(res)) {
+      toast('Hotkey reset');
+    }
+  });
+}
+
+// ---- App Settings & Cache -------------------------------------------------
+closeToTrayChk.addEventListener('change', () => {
+  settings.closeToTray = closeToTrayChk.checked;
+  window.api.saveSettings({ closeToTray: settings.closeToTray });
+});
+
+startMinimizedChk.addEventListener('change', () => {
+  settings.startMinimized = startMinimizedChk.checked;
+  window.api.saveSettings({ startMinimized: settings.startMinimized });
+});
+
+document.getElementById('clearCacheBtn').addEventListener('click', async () => {
+  const res = await window.api.clearCache();
+  const mb = ((res && res.bytes) || 0) / (1024 * 1024);
+  const n = (res && res.count) || 0;
+  toast(`Cleared ${n} cached clip${n === 1 ? '' : 's'} (${mb.toFixed(1)} MB)`);
+});
+
+document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+  settings.history = [];
+  window.api.saveSettings({ history: [] });
+  renderHistory();
+  toast('History cleared');
+});
+
+document.getElementById('refreshVoicesBtn').addEventListener('click', async () => {
+  const fresh = await window.api.refreshVoices();
+  populateVoices(fresh);
+  const count = fresh.filter(v => v.engine === 'sapi').length;
+  toast(count ? `Found ${count} Microsoft Natural voice${count === 1 ? '' : 's'}` : 'No Windows Natural voices found');
+});
+
+document.getElementById('openAdapterLinkBtn').addEventListener('click', () => {
+  window.api.openExternal('https://github.com/gexgd0419/NaturalVoiceSAPIAdapter/releases');
+});
+
+// ---- IPC Listeners --------------------------------------------------------
+window.api.onEngineStatus((info) => updateEngineBadge(info));
+window.api.onWindowFocused(() => {
+  if (!viewSpeak.hidden && document.activeElement !== quickSoundLabel && document.activeElement !== quickSoundText) {
+    textarea.focus();
+  }
+});
+window.api.onTriggerStop(stopAll);
+window.api.onTriggerSkip(skipCurrent);
+window.api.onTriggerSpeakHotkey(() => {
+  triggerSpeak();
+  textarea.value = '';
+  historyIndex = -1;
+});
+window.api.onTriggerSoundboardIndex((index) => {
+  if (settings.soundboard && settings.soundboard[index]) {
+    triggerSpeak(settings.soundboard[index].text);
+  }
+});
+
+// ---- Init -----------------------------------------------------------------
+window.addEventListener('DOMContentLoaded', async () => {
+  const [loadedSettings, voices, initialEngine] = await Promise.all([
+    window.api.getSettings(),
+    window.api.getVoices(),
+    window.api.getEngineStatus()
+  ]);
+
+  settings = { ...settings, ...loadedSettings };
+
+  applyTheme(settings.theme || 'auto');
+  applyAccent(settings.accent || 'violet');
+  setAlwaysOnTopUI(!!settings.alwaysOnTop);
+
+  volumeRange.value = String(settings.volume);
+  volumeVal.textContent = settings.volume + '%';
+  audioPlayer.volume = settings.volume / 100;
+
+  const savedZoom = Number(settings.zoomScale) || 1;
+  applyZoom(savedZoom > 4 ? savedZoom / 16 : savedZoom, false);
+
+  setupPlaybackKeyField(
+    stopKeyInput,
+    document.getElementById('resetStopKeyBtn'),
+    'stopHotkey',
+    DEFAULT_STOP_HOTKEY,
+    stopBtn,
+    'Stop speaking and clear queue'
+  );
+  setupPlaybackKeyField(
+    skipKeyInput,
+    document.getElementById('resetSkipKeyBtn'),
+    'skipHotkey',
+    DEFAULT_SKIP_HOTKEY,
+    skipBtn,
+    'Skip current clip'
+  );
+
+  closeToTrayChk.checked = !!settings.closeToTray;
+  startMinimizedChk.checked = !!settings.startMinimized;
+  if (settings.trayAvailable === false) {
+    [['closeToTrayChk', 'closeToTrayCard'], ['startMinimizedChk', 'startMinimizedCard']].forEach(([chk, card]) => {
+      document.getElementById(chk).disabled = true;
+      document.getElementById(card).classList.add('disabled');
+    });
+  }
+
+  populateVoices(voices);
+  renderSoundboard();
+  renderHistory();
+  loadAudioDevices();
+  updateEngineBadge(initialEngine);
+  textarea.focus();
+});
+</script>
+</body>
+</html>

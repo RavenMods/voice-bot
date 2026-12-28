@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#18181D"/>
+      <stop offset="100%" stop-color="#0B0B0E"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D4D4DF"/>
+    </linearGradient>
+  </defs>
+  <!-- Pure modern squircle -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bg)"/>
+  <rect x="25.5" y="25.5" width="461" height="461" rx="110.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <!-- Minimalist 3-bar sound glyph (generous negative space) -->
+  <rect x="160" y="204" width="36" height="104" rx="18" fill="url(#bar)" opacity="0.72"/>
+  <rect x="238" y="144" width="36" height="224" rx="18" fill="url(#bar)"/>
+  <rect x="316" y="188" width="36" height="136" rx="18" fill="url(#bar)" opacity="0.86"/>
+</svg>
