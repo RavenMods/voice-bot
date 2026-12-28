@@ -643,7 +643,6 @@ function createWindow() {
     minHeight: 520,
     title: APP_TITLE,
     ...(iconPath ? { icon: iconPath } : {}),
-    alwaysOnTop: !!store.get('alwaysOnTop', false),
     frame: true,
     show: false,
     autoHideMenuBar: true,
@@ -937,13 +936,6 @@ ipcMain.handle('save-settings', async (_event, settings) => {
   if (settings.blendRatio !== undefined) {
     store.set('blendRatio', clampBlendRatio(settings.blendRatio));
     shouldPrecache = true;
-  }
-  if (settings.alwaysOnTop !== undefined) {
-    const onTop = !!settings.alwaysOnTop;
-    store.set('alwaysOnTop', onTop);
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.setAlwaysOnTop(onTop);
-    }
   }
   if (settings.closeToTray !== undefined) {
     store.set('closeToTray', !!settings.closeToTray);
