@@ -3,7 +3,7 @@
   <h1>Voice Bot</h1>
   <p>Fast, 100% offline desktop text-to-speech for Discord and gaming.</p>
   <p>
-    <a href="https://github.com/RavenMods/voice-bot/releases/latest"><strong>Download Latest Release (v3.7.0)</strong></a>
+    <a href="https://github.com/RavenMods/voice-bot/releases/latest"><strong>Download Latest Release (v3.8.0)</strong></a>
   </p>
 </div>
 
@@ -37,8 +37,8 @@ Voice Bot sends its audio into a virtual cable so Discord hears it as your micro
 
 ### 2. Install Voice Bot (+ Optional Microsoft Natural Voices)
 1. Go to **[Releases](https://github.com/RavenMods/voice-bot/releases/latest)** and download:
-   - **`Voice Bot-Portable-3.7.0.exe`** *(single-file portable app — double-click, no install needed)*, **or**
-   - **`Voice Bot-Setup-3.7.0.exe`** *(standard Windows installer with Desktop & Start Menu shortcuts)*.
+   - **`Voice Bot-Portable-3.8.0.exe`** *(single-file portable app — double-click, no install needed)*, **or**
+   - **`Voice Bot-Setup-3.8.0.exe`** *(standard Windows installer with Desktop & Start Menu shortcuts)*.
    - *(Note: Because this is an unsigned open-source build, Windows SmartScreen may show "More info → Run anyway" on first launch.)*
 2. **Bella** and **Nicole** work offline immediately out of the box.
 3. **Optional — Add 8 offline Microsoft Natural voices (`Ryan`, `Andrew HD`, `Guy`, `Sonia`, `Aria`, `Jenny`, `Prabhat`, `Neerja`) on Windows 11:**
@@ -73,7 +73,7 @@ Create instant callout buttons for phrases you use often and bind any of them to
 - **100% Local & Offline Neural Voices**
   - **Bundled Kokoro-82M (24 kHz):** **Bella** & **Nicole** work immediately offline with live 2-voice blending.
   - **Microsoft Natural Voices (Offline):** Auto-discovers installed Windows 11 Narrator Natural Voices (`Ryan`, `Andrew HD`, `Guy`, `Sonia`, `Aria`, etc.) via `NaturalVoiceSAPIAdapter` (~25 ms local synthesis).
-- **Clean Minimalist UI:** System, Light, Dark, and true **OLED** themes with 5 colour accents, smooth sliding toggle animations, `Ctrl + Scroll` / `Ctrl + +/-` zoom, Always-on-Top pin, and a responsive viewport-locked layout built for both widescreen and half-screen vertical monitors.
+- **Clean Minimalist UI:** System, Light, Dark, and true **OLED** themes with 5 colour accents, smooth sliding toggle animations, `Ctrl + Scroll` / `Ctrl + +/-` zoom, and a responsive viewport-locked layout built for both widescreen and half-screen vertical monitors.
 
 ## Build From Source
 
