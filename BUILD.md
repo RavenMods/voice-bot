@@ -15,5 +15,5 @@ npm run build:win
 ```
 
 Generates:
-- `dist/Voice Bot-Portable-3.6.0.exe`
-- `dist/Voice Bot-Setup-3.6.0.exe`
+- `dist/Voice Bot-Portable-3.7.0.exe`
+- `dist/Voice Bot-Setup-3.7.0.exe`
